@@ -541,7 +541,7 @@ function saveCat(){const n=($('[data-cen]').value||'').trim();if(!n){toast('Kate
 /* ---------- kurulum ---------- */
 const STEPS=['hos','gun','inc','fix','debt','sav','son'];let OS=0;
 function ob(i){OS=i;S._ob=1;const o=$('#ob');o.hidden=false;const s=STEPS[i],b=baseNow(),m=b.inc-b.fix-b.debt-b.sav;let h='';
- if(s==='hos')h=`<h1>Maaş yatmadan para bitiyor mu?</h1><p>Ay Sonu, bu ay en fazla ne harcayabileceğini hesaplar. Harcadıkça sayaç düşer, sen de paranın nereye gittiğini görürsün.</p>
+ if(s==='hos')h=`<div data-3d="para" style="height:190px;margin:-14px 0 8px"></div><h1>Maaş yatmadan para bitiyor mu?</h1><p>Ay Sonu, bu ay en fazla ne harcayabileceğini hesaplar. Harcadıkça sayaç düşer, sen de paranın nereye gittiğini görürsün.</p>
   <ul class="feat"><li><span>🧮</span><div><b>Bir kez planla</b><small>Gelir, sabit giderler, borçlar. 2 dakika.</small></div></li><li><span>⚡</span><div><b>5 saniyede kaydet</b><small>Tutar, kategori, ne kadar gerekliydi.</small></div></li><li><span>📅</span><div><b>Günlük payını bil</b><small>Kalan para kalan günlere bölünür.</small></div></li><li><span>🔒</span><div><b>Hesap yok, ücret yok</b><small>Veriler yalnızca telefonunda durur.</small></div></li></ul>`;
  if(s==='gun')h=`<h1>Maaşın ayın kaçında yatıyor?</h1><p>Ayın, paranın geldiği gün başlasın. Düzenli gelirin yoksa 1’i seç.</p><div class="days">${Array.from({length:28},(_,k)=>`<button data-pday="${k+1}" class="${S.payday===k+1?'on':''}">${k+1}</button>`).join('')}</div><p class="hint">Maaşın 29, 30 ya da 31’inde yatıyorsa 28’i seç.</p>`;
  if(s==='inc')h=`<h1>Ayda eline ne geçiyor?</h1><p>Kesintilerden sonra hesabına yatan net tutarı yaz. Birden çok gelirin varsa hepsini ekle.</p>${rows('inc')}${qa('inc')}`;
@@ -834,5 +834,6 @@ a[href*="shopier.com"].hg1x-bare{display:inline-flex;align-items:center;gap:.35e
 </script>
 <!-- HG1X:end -->
 <script>/* Ziyaret sayacı */(function(){try{var k='ay-sonu',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
+<script src="/hergun1proje/3d.js?v=1" defer></script>
 </body>
 </html>
